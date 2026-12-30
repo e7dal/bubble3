@@ -17,6 +17,8 @@
 # make index: natural indexing a configuration option
 '''
 
+import time
+
 from .buts import buts
 from .escapes import escape, unescape
 
@@ -47,7 +49,7 @@ def flat(ctx, init={}, path='', sep='.', level=1):
                             init=val,
                             path=key + sep,
                             level=nlevel))
-        elif isinstance(val, list):
+        elif isinstance(val, (list, time.struct_time)):
             ctx.gbc.say('list', stuff=val, verbosity=200)
             tempd = {}
             tempd[buts('list')] = True
